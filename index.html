@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d141d" />
+    <meta name="description" content="Dive through seven connected motherboards. Walk the streets of Omarchy City, ride the Amber Line, or call a Cybercab." />
+    <title>Circuit City · devsecai.sh</title>
+    <link rel="canonical" href="https://cc.devsecai.sh/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="devsecai.sh" />
+    <meta property="og:url" content="https://cc.devsecai.sh/" />
+    <meta property="og:title" content="Circuit City · Follow the Light" />
+    <meta property="og:description" content="What if you could walk inside your computer? Dive into seven motherboards and explore a city built from chips and copper traces." />
+    <meta property="og:image" content="https://cc.devsecai.sh/circuit-city.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Circuit City above the lights and copper traces of Omarchy City." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@devsec_ai" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="twitter:site" content="@devsec_ai" />
+    <meta name="twitter:image" content="https://cc.devsecai.sh/circuit-city.jpg" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./sky/launch.webp" as="image" media="(orientation:landscape)" fetchpriority="high" />
+    <link rel="preload" href="./sky/launch-mobile.webp" as="image" media="(orientation:portrait)" fetchpriority="high" />
+    <link rel="preload" href="./models/tower.glb" as="fetch" crossorigin />
+    <link rel="preload" href="./models/tram.glb" as="fetch" crossorigin />
+    <link rel="preload" href="./models/station.glb" as="fetch" crossorigin />
+    <link rel="preload" href="./sky/qwantani-dusk.hdr" as="fetch" crossorigin />
+    <link rel="preload" href="./models/cab.glb" as="fetch" crossorigin />
+    <style>
+      html{background:#08111a}
+      #boot{position:fixed;inset:0;display:grid;align-content:center;justify-items:start;padding:0 7vw;color:#fbf6e9;background:linear-gradient(90deg,#030a13f7,rgba(3,10,19,.79) 20%,rgba(3,10,19,.04) 80%),linear-gradient(#07131d22,#07131d77),url('./sky/launch.webp') 57% 50%/cover no-repeat #08111a}
+      #hud[data-mode]:not([data-mode=loading])~#boot{display:none}
+      #hud[data-mode]~#boot.interrupted{display:grid;z-index:30}
+      #boot.interrupted a{padding:12px 0}
+      #boot .boot-home{position:absolute;top:max(22px,env(safe-area-inset-top));left:clamp(22px,3.55vw,68px);padding:10px 0;color:#fbf6e9;text-transform:none;letter-spacing:0;font-size:14px}
+      #boot nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+      #boot a{text-decoration:none}
+      #boot a:hover{text-decoration:underline}
+      #boot b{font:800 clamp(36px,4.5vw,82px)/1 "Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:-.022em}
+      #boot b span,#boot a{color:#ffb750}
+      #boot p,#boot a{font:500 clamp(11px,.9vw,15px)/1.5 "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase;max-width:32em}
+      #boot i{margin:21px 0 8px;background:#e4eeef45;height:2px;width:clamp(207px,21vw,386px);overflow:hidden}
+      #boot i:after{content:"";display:block;height:100%;width:60%;background:linear-gradient(90deg,transparent,#ffb750 88%,#fff2c9);animation:current 1.8s cubic-bezier(.32,.14,.51,.89) infinite}
+      @keyframes current{from{transform:translateX(-102%)}to{transform:translateX(174%)}}
+      @media(prefers-reduced-motion:reduce){#boot i:after{animation:none;width:100%}}
+      @media(orientation:portrait){#boot{align-content:end;padding-bottom:15vh;background:linear-gradient(0deg,#030b13 1%,#030b13e0 29%,#030b1311 64%),url('./sky/launch-mobile.webp') center/cover no-repeat #08111a}}
+    </style>
+  </head>
+  <body>
+    <canvas id="view" aria-label="Circuit City 3D view" tabindex="0"></canvas>
+    <div id="hud"></div>
+    <div id="studio"></div>
+    <section id="boot" role="status">
+      <a class="boot-home" href="https://devsecai.sh/" aria-label="Back to devsecai.sh">← devsecai.sh</a>
+      <b>CIRCUIT <span>CITY</span></b>
+      <i aria-hidden="true"></i>
+      <p id="loading">Connecting the boards…</p>
+      <nav aria-label="Watch without 3D"><a href="./trailer.html">Trailer · 0:45</a><a href="./tour.html">Tour · 3:00</a></nav>
+      <a hidden id="retry" href="./">Retry city</a>
+      <a hidden id="watch" href="./film/circuit-city.mp4">Watch the film</a>
+      <noscript><a href="./film/circuit-city.mp4">Play the film without JavaScript</a></noscript>
+    </section>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

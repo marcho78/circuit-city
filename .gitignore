@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.env*
+!.env.example
+work/
+*.log
+*.blend[1-9]
+*.blend@
+__pycache__/
+*.pyc
+.DS_Store
+.vercel/
+# Local review footage, production logs, and release packages.
+renders/
+discussion/
+production/
+art/claude/BRIEF.md
+art/claude/**/previews/
+art/claude/out/*_draft*.glb
+art/claude/out/tram_v*.glb
+art/**/*.wav
+public/audio/afterglow.webm
+# Published binary assets are pinned in tools/release/media.json.
+public/film/*.webm
+public/film/*.mp4
+public/films/*.mp4
+*.partial

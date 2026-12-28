@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Circuit City favicon (16/32 px). A simplified version of icon.svg: same tower-on-chip silhouette
+       and colours. Main edges sit on a 64-unit grid (1 px at 16, 2 px at 32). No text, no external refs. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="52%" r="72%">
+      <stop offset="0" stop-color="#11313b"/>
+      <stop offset="1" stop-color="#060d14"/>
+    </radialGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd690"/>
+      <stop offset="0.5" stop-color="#ffb750"/>
+      <stop offset="1" stop-color="#c06f24"/>
+    </linearGradient>
+    <linearGradient id="die" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c4a43"/>
+      <stop offset="1" stop-color="#072b28"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2feff"/>
+      <stop offset="0.47" stop-color="#9eeaf8"/>
+      <stop offset="0.53" stop-color="#3cabd6"/>
+      <stop offset="1" stop-color="#1a5687"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="224"/></clipPath>
+    <clipPath id="tw"><path d="M384 896C378 800 380 720 392 640C412 480 444 320 464 216Q512 168 560 216C580 320 612 480 632 640C644 720 646 800 640 896Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+
+    <!-- pins: 3 left, 3 right, 2 top, 1 px each at 16 px -->
+    <g fill="url(#copper)">
+      <rect x="192" y="576" width="64" height="64"/><rect x="192" y="704" width="64" height="64"/><rect x="192" y="832" width="64" height="64"/>
+      <rect x="768" y="576" width="64" height="64"/><rect x="768" y="704" width="64" height="64"/><rect x="768" y="832" width="64" height="64"/>
+      <rect x="320" y="384" width="64" height="64"/><rect x="640" y="384" width="64" height="64"/>
+    </g>
+
+    <!-- chip: copper frame 1 px at 16 px, dark-teal die -->
+    <rect x="256" y="448" width="512" height="512" rx="64" fill="url(#copper)"/>
+    <rect x="320" y="512" width="384" height="384" rx="28" fill="url(#die)"/>
+
+    <!-- tower: two-tone glass spindle on the die -->
+    <path d="M384 896C378 800 380 720 392 640C412 480 444 320 464 216Q512 168 560 216C580 320 612 480 632 640C644 720 646 800 640 896Z" fill="url(#glass)"/>
+    <!-- warm window floors: 1 px at 32 px, a soft texture at 16 px -->
+    <g clip-path="url(#tw)" fill="#ffd27a" opacity="0.9">
+      <rect x="360" y="384" width="304" height="32"/><rect x="360" y="576" width="304" height="32"/>
+      <rect x="360" y="704" width="304" height="32"/><rect x="360" y="832" width="304" height="32"/>
+    </g>
+
+    <!-- spire and beacon -->
+    <path d="M512 204V112" stroke="#dff8ff" stroke-width="44" stroke-linecap="round"/>
+    <circle cx="512" cy="88" r="74" fill="#ffb750" opacity="0.38"/>
+    <circle cx="512" cy="88" r="40" fill="#fff2d2"/>
+  </g>
+</svg>

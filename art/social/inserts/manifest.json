@@ -1,0 +1,81 @@
+{
+  "totalBoardParts": 418,
+  "sets": {
+    "clinic": [
+      {
+        "id": "clinic-01",
+        "path": "clinic/01-clinic-backtrace.png",
+        "width": 944,
+        "height": 1628
+      },
+      {
+        "id": "clinic-03",
+        "path": "clinic/03-clinic-patch-review.png",
+        "width": 944,
+        "height": 1426
+      },
+      {
+        "id": "clinic-04",
+        "path": "clinic/04-clinic-verified.png",
+        "width": 944,
+        "height": 1618
+      }
+    ],
+    "workshop": [
+      {
+        "id": "workshop-02",
+        "path": "workshop/02-workshop-live-edited.png",
+        "width": 944,
+        "height": 1610
+      },
+      {
+        "id": "workshop-04",
+        "path": "workshop/04-workshop-exported-widget-live.png",
+        "width": 788,
+        "height": 516
+      }
+    ],
+    "cab": [
+      {
+        "id": "cab-01",
+        "path": "cab/01-cab-phone-booking.png",
+        "width": 868,
+        "height": 1428
+      }
+    ],
+    "board": [
+      {
+        "id": "board-01",
+        "path": "board/01-board-h100-sxm02-hardware-wide.png",
+        "width": 2880,
+        "height": 1620
+      },
+      {
+        "id": "board-05",
+        "path": "board/05-board-h100-sxm02-card-city.png",
+        "width": 892,
+        "height": 1416
+      },
+      {
+        "id": "board-06",
+        "path": "board/06-board-h100-sxm02-card-hardware.png",
+        "width": 892,
+        "height": 1416
+      },
+      {
+        "id": "board-07",
+        "path": "board/07-board-h100-sxm02-hardware-portrait.png",
+        "width": 900,
+        "height": 1600
+      }
+    ],
+    "theme": [
+      {
+        "id": "theme-03",
+        "path": "theme/03-theme-cobalt-exported.png",
+        "width": 944,
+        "height": 1388
+      }
+    ]
+  }
+}

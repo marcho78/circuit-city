@@ -1,0 +1,378 @@
+{
+  "name": "TRACE: original two-seat autonomous cab for Circuit City (no third-party marks)",
+  "status": "CONTRACT v2, 2026-12-27 (rev b). v1 -> v2: forward-hinged butterfly doors (hinge v2.1 chosen by Codex) and wheel radius 0.365. Additive since v2: Cab_Display_Bezel moves with the display anchor, measured door envelope, occupant clearances, luggage shelf, budget 150k / 70. Every v2 key keeps its meaning.",
+  "asset": "art/claude/cab/cab.glb",
+  "units": "metres",
+  "frame": "glTF / three.js: +Y up, nose points +X, +Z = right-hand (curb) side when heading east (+X), origin = ground level under the footprint centre. Root node CC_Cab has identity transform.",
+  "dimensions": {
+    "length": 4.5,
+    "width": 1.97,
+    "height": 1.44,
+    "groundClearance": 0.11,
+    "bounds": {
+      "x": [
+        -2.25,
+        2.25
+      ],
+      "y": [
+        0.0,
+        1.441
+      ],
+      "z": [
+        -0.985,
+        0.985
+      ]
+    },
+    "wheelbase": 2.78,
+    "track": 1.71,
+    "note": "measured from the 19:56 export (body underside y 0.11; tyres touch y 0)"
+  },
+  "wheels": {
+    "radius": 0.365,
+    "width": 0.235,
+    "FL": {
+      "steer": "Cab_Wheel_FL_Steer",
+      "spin": "Cab_Wheel_FL",
+      "center": [
+        1.4,
+        0.365,
+        -0.855
+      ]
+    },
+    "FR": {
+      "steer": "Cab_Wheel_FR_Steer",
+      "spin": "Cab_Wheel_FR",
+      "center": [
+        1.4,
+        0.365,
+        0.855
+      ]
+    },
+    "RL": {
+      "spin": "Cab_Wheel_RL",
+      "center": [
+        -1.38,
+        0.365,
+        -0.855
+      ]
+    },
+    "RR": {
+      "spin": "Cab_Wheel_RR",
+      "center": [
+        -1.38,
+        0.365,
+        0.855
+      ]
+    },
+    "spinRule": "spin node local frame = car axes, origin at wheel centre: wheel.rotation.z -= ds / 0.365 for forward travel ds along +X",
+    "steerRule": "steer node (front only, origin at wheel centre, parent of spin node): steer.rotation.y = delta; positive = turn left (toward -Z); |delta| <= 0.55 rad",
+    "groundContact": "tyres touch y = 0 exactly"
+  },
+  "doors": {
+    "type": "forward-hinged butterfly: each door rotates up and forward about a tilted axis at its A-pillar hinge",
+    "rule": "door.quaternion.setFromAxisAngle(new THREE.Vector3(...axis), theta); theta runs from 0 (closed) to thetaOpen",
+    "R": {
+      "node": "Cab_Door_R",
+      "side": "+Z (curb)",
+      "pivot": [
+        0.86,
+        0.97,
+        0.8
+      ],
+      "axis": [
+        -0.735575,
+        0.584429,
+        -0.342596
+      ],
+      "thetaClosed": 0.0,
+      "thetaOpen": 2.129301687433082,
+      "children": [
+        "Cab_Door_R_Shell",
+        "Cab_Door_R_Glass"
+      ]
+    },
+    "L": {
+      "node": "Cab_Door_L",
+      "side": "-Z",
+      "pivot": [
+        0.86,
+        0.97,
+        -0.8
+      ],
+      "axis": [
+        0.735575,
+        -0.584429,
+        -0.342596
+      ],
+      "thetaClosed": 0.0,
+      "thetaOpen": 2.129301687433082,
+      "children": [
+        "Cab_Door_L_Shell",
+        "Cab_Door_L_Glass"
+      ]
+    },
+    "axisFrame": "unit vectors in the cab's local Y-up three.js space; each pivot node rests at its pivot with identity rotation, so the axis is also the node's local axis",
+    "openEnvelope": "measured in Blender at thetaOpen (122 deg, hinge v2.1, no runtime linkage): door reach x <= 1.24, top y 2.45, |z| <= 1.88 (about 0.93 m beyond the body side); the lower door edge near the seats stands at y 1.50. The door's rear-bottom corner is rounded (R 0.18), so the raised door's top edge slopes down outboard (tapered, as in the photo)",
+    "note": "each door spans the cabin side from the sill (y 0.30) to the roof edge (|z| about 0.585), between x -0.62 and x 0.90. The roof glass, gold spine and A-pillars stay fixed.",
+    "note_hinge": "Hinge v2.1 (2026-12-27, chosen by Codex from browser comparisons with the reference photos): axis normalize([-0.73,0.58,-0.34]) for R, mirrored [0.73,-0.58,-0.34] for L, 122 deg. Pivots unchanged. The runtime may add a few cm of outward linkage travel during the first part of the arc.",
+    "outline": {
+      "rearEdge": "raked line from x -0.50 at the sill (y 0.33) to x -0.74 at the roof edge, rear-bottom corner rounded R 0.18",
+      "frontEdge": "raked line x = 0.92 + 0.145 (y - 0.30) up to the belt, then along the A-pillar to x 0.18 at the roof edge",
+      "gap": "3 mm",
+      "innerCard": "Codex collision-solver affine offset (no door contacts), molded lining: belt-rail roll, armrest with polished pull, seamed ivory panel, pearl line, pocket bin, edge beads",
+      "aperture": "body jamb walls are dark molded trim (CC_CAB_Trim) with a D-section weatherstrip from the A-pillar over the roof rail and down the rear edge, fitted to the closed doors (bulge limited to the measured gap minus 2 mm); door edge walls stay CC_CAB_Jamb"
+    },
+    "clearance": "Blender triangle-overlap sweep, pure hinge rotation, 0-5 deg in 0.1 deg steps then 1 deg steps to 122: no door contact with Cab_Interior at any pose; no door-body contact at rest. Without the runtime linkage the door's front edge at the belt corner brushes the front jamb near (0.98, 0.81, +/-0.91) between 16-31 deg (L) and 19-33 deg (R); Codex's outward linkage / compound lift clears this"
+  },
+  "display": {
+    "mesh": "Cab_Display_Screen",
+    "material": "CC_CAB_Screen (blank dark, emissive 0: overlay your live route map)",
+    "anchor": "Cab_Display_Anchor",
+    "center": [
+      0.6,
+      0.84,
+      0.0
+    ],
+    "tiltDeg": 22,
+    "width": 0.56,
+    "height": 0.24,
+    "anchorAxes": {
+      "x": [
+        0,
+        0,
+        1
+      ],
+      "y": [
+        0.37461,
+        0.92718,
+        0
+      ],
+      "z": [
+        -0.92718,
+        0.37461,
+        0
+      ]
+    },
+    "anchorQuaternionXYZW": [
+      -0.13492,
+      -0.69412,
+      -0.13492,
+      0.69412
+    ],
+    "uv": "screen mesh UVs span 0..1; glTF convention UV(0,0) = top-left as seen by the passengers, UV(1,1) = bottom-right, so use texture.flipY = false",
+    "overlayHowTo": "add a PlaneGeometry(0.56, 0.24) as a child of Cab_Display_Anchor at local z = +0.002, or set map/emissiveMap on CC_CAB_Screen",
+    "screenGeometry": "Cab_Display_Screen is a 0.56 x 0.24 rectangle in its local XY plane at z = 0, facing local +Z (toward the passengers), centred on the anchor",
+    "anchorAxesMeaning": "local +X = passengers' right (car +Z); local +Y = screen up (top leans 22 degrees toward the nose); local +Z = screen normal toward the passengers",
+    "bezel": "Cab_Display_Bezel: 0.582 x 0.262 x 0.016 CC_CAB_Trim box, child of Cab_Display_Anchor with identity local transform, centred 0.0095 behind the screen plane (anchor-local z -0.0095); it moves with the screen",
+    "support": "static metal support arm and dock puck in Cab_Interior; they meet the bezel back only at rest",
+    "runtimeTurn": {
+      "rule": "Codex: yaw +phi about cab +Y at the anchor origin, then translate the anchor -0.098 along X",
+      "minClearanceByYawDeg": {
+        "0": 0.191,
+        "10": 0.155,
+        "20": 0.124,
+        "30": 0.104,
+        "40": 0.073,
+        "50": 0.049,
+        "60": 0.039
+      },
+      "measuredAgainst": "every static mesh and the closed doors (bezel + screen vertices, Blender)"
+    }
+  },
+  "cameras": {
+    "convention": "empties look down their local -Z with +Y up (three.js camera convention); parent a camera with identity transform",
+    "eyeLeft": {
+      "node": "Cab_Eye_L",
+      "position": [
+        -0.1,
+        1.08,
+        -0.36
+      ],
+      "lookAt": [
+        4.0,
+        0.62,
+        -0.1
+      ],
+      "quaternionXYZW": [
+        -0.03814,
+        -0.72801,
+        -0.04063,
+        0.6833
+      ],
+      "fovY": 62
+    },
+    "eyeRight": {
+      "node": "Cab_Eye_R",
+      "position": [
+        -0.1,
+        1.08,
+        0.36
+      ],
+      "lookAt": [
+        4.0,
+        0.62,
+        0.1
+      ],
+      "quaternionXYZW": [
+        -0.04063,
+        -0.6833,
+        -0.03814,
+        0.72801
+      ],
+      "fovY": 62
+    },
+    "visibility": "display top edge sits just below the cowl sight line from both eyes, so the road stays clear above it"
+  },
+  "seats": {
+    "note": "no figures in the GLB; anchors for your rig",
+    "floorY": 0.24,
+    "L": {
+      "hip": [
+        0.05,
+        0.45,
+        -0.36
+      ],
+      "facing": [
+        1,
+        0,
+        0
+      ],
+      "seatPanY": 0.37,
+      "occupant": {
+        "headCentre": [
+          -0.177,
+          1.167,
+          -0.36
+        ],
+        "headTop": [
+          -0.177,
+          1.287,
+          -0.36
+        ],
+        "backAngleDeg": 13.5,
+        "headroomAboveHeadTop": 0.112,
+        "kneeForwardClear": 0.64,
+        "dashAboveKnee": 0.148,
+        "shoulderToDoorCard": 0.258
+      }
+    },
+    "R": {
+      "hip": [
+        0.05,
+        0.45,
+        0.36
+      ],
+      "facing": [
+        1,
+        0,
+        0
+      ],
+      "seatPanY": 0.37,
+      "occupant": {
+        "headCentre": [
+          -0.177,
+          1.167,
+          0.36
+        ],
+        "headTop": [
+          -0.177,
+          1.287,
+          0.36
+        ],
+        "backAngleDeg": 13.5,
+        "headroomAboveHeadTop": 0.112,
+        "kneeForwardClear": 0.64,
+        "dashAboveKnee": 0.148,
+        "shoulderToDoorCard": 0.258
+      }
+    },
+    "posture": "lounge posture: hip 0.21 m above the floor; S-curved back reclined 9-22 degrees along the spine (13.5 at mid-back), headrest pad tilted forward",
+    "layout": "two seats side by side; no rear bench, no steering wheel, no driver position",
+    "occupantNote": "estimates for avatar fitting (doors closed): head centre 0.10 m ahead of the headrest pad, head top 0.12 m above it; clearances are ray distances to the first cabin surface: up from the head top, forward from the knee (y 0.62, x 0.50), up from the knee to the dash (x 0.72), outward from the shoulder (y 0.95) to the door card; hip centres are 0.72 m apart",
+    "luggageShelf": {
+      "deckTopY": 0.4,
+      "x": [
+        -0.775,
+        -0.315
+      ],
+      "halfWidthZ": 0.7,
+      "detail": "carpeted deck on a riser behind both seats, rounded trim lip (top y 0.435), two tie-down rails at z +/-0.40, warm edge strip under the lip (CC_AMBER_Footwell), side cheeks; bulkhead behind it at x -0.80 up to y 0.90"
+    }
+  },
+  "materialHooks": {
+    "CC_CAB_Paint": "yellow-gold metallic body paint",
+    "CC_CAB_Glass_Black": "black panoramic glass (roof, rear, door glass), BLEND, double-sided",
+    "CC_CAB_Glass_Clear": "windshield, lighter tint for POV visibility, BLEND, double-sided",
+    "CC_CAB_Screen": "display surface for the live overlay",
+    "CC_CAB_Status": "roof-spine status/hail light: set emissive colour at runtime (for example your app colour when the cab is called)",
+    "CC_CAB_Light_Head": "front light bar (white)",
+    "CC_CAB_Light_Tail": "rear light bar (red, running)",
+    "CC_CAB_Light_Brake": "brake segments (red, raise emissiveIntensity when braking)",
+    "CC_CAB_Turn_L": "left amber indicators",
+    "CC_CAB_Turn_R": "right amber indicators",
+    "CC_ACCENT_Jade": "interior ambient light lines (your existing accent tint rule applies)",
+    "CC_CAB_Buckle_Red": "seat-belt buckle release buttons (red)"
+  },
+  "budget": {
+    "maxTriangles": 150000,
+    "maxDrawCalls": 70,
+    "textures": "none planned",
+    "lightsCameras": "none (camera anchors are empties)",
+    "compression": "none (you pack meshopt)",
+    "current": {
+      "triangles": 139237,
+      "drawCalls": 54
+    }
+  },
+  "collision": {
+    "footprint": {
+      "x": [
+        -2.25,
+        2.25
+      ],
+      "z": [
+        -0.98,
+        0.98
+      ],
+      "y": [
+        0,
+        1.44
+      ]
+    }
+  },
+  "nodes": {
+    "root": "CC_Cab (identity)",
+    "animated": [
+      "Cab_Door_L",
+      "Cab_Door_R",
+      "Cab_Wheel_FL_Steer",
+      "Cab_Wheel_FR_Steer",
+      "Cab_Wheel_FL",
+      "Cab_Wheel_FR",
+      "Cab_Wheel_RL",
+      "Cab_Wheel_RR"
+    ],
+    "anchors": [
+      "Cab_Display_Anchor",
+      "Cab_Eye_L",
+      "Cab_Eye_R"
+    ],
+    "runtimeMeshes": [
+      "Cab_Display_Screen (child of Cab_Display_Anchor, identity local transform)",
+      "Cab_Display_Bezel (child of Cab_Display_Anchor, identity local transform)"
+    ],
+    "staticMeshes": "Cab_Body, Cab_Glass, Cab_Lights, Cab_Interior (static meshes may be split or merged for draw efficiency; rely only on the animated/anchor nodes and the material names)",
+    "hierarchy": "CC_Cab > {static meshes, Cab_Door_L > {Cab_Door_L_Shell, Cab_Door_L_Glass}, Cab_Door_R > {...}, Cab_Wheel_FL_Steer > Cab_Wheel_FL, Cab_Wheel_FR_Steer > Cab_Wheel_FR, Cab_Wheel_RL, Cab_Wheel_RR, Cab_Display_Anchor > {Cab_Display_Screen, Cab_Display_Bezel}, Cab_Eye_L, Cab_Eye_R}",
+    "restPose": "every animated node rests at its pivot with identity rotation; doors closed, wheels straight"
+  },
+  "dash": {
+    "cowl": [
+      1.15,
+      0.88,
+      0.0
+    ],
+    "dashTopMaxY": 0.95,
+    "note": "cowl and dash stay below the eye-to-cowl sight line, so the road shows from about 6.7 m ahead"
+  },
+  "version": 2
+}

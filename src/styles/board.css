@@ -1,0 +1,131 @@
+#hud[data-mode=board] .cc-board{
+  position:absolute;inset:0;pointer-events:auto;display:grid;
+  --side:clamp(304px,25vw,404px);grid-template-columns:minmax(0,1fr) var(--side);
+  grid-template-rows:78px minmax(0,1fr) 64px;grid-template-areas:"header header" "stage detail" "controls detail";
+  color:var(--cream);--glass:#0b1622fa;--line:#aebeca31
+}
+.cc-board header{grid-area:header;display:flex;align-items:center;gap:22px;padding:0 24px;background:#0b1520;border-bottom:1px solid var(--line)}
+.cc-board .bi-brand,.bi-district,.bi-layer,.bi-controls,.bi-controls>div,.bi-search>div{display:flex;align-items:center}
+.bi-brand{gap:13px;font:800 26px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.bi-brand svg{color:var(--gold)}
+.bi-district{gap:4px;margin:0 auto}
+.cc-board .bi-layer{background:#030a15;padding:4px;gap:4px;border-radius:12px}
+#hud .bi-layer button{padding:0 16px;height:34px;border-radius:8px;gap:8px;color:#cddbe4}
+#hud .bi-layer button[aria-pressed=true]{color:#09202b;background:var(--board)}
+#hud .cc-board select{border:1px solid transparent;outline-offset:-1px;cursor:pointer;background-color:#0f1c29;font-weight:600;font-size:15px;color:var(--cream);border-radius:8px;padding:6px 9px;height:38px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#hud .bi-district select{min-width:196px}
+#hud .cc-board .cc-square{width:36px;height:36px;flex:none}
+#hud .cc-board [data-inspect=prevBoard] svg,#hud .cc-board [data-inspect=previous] svg{transform:rotate(180deg)}
+#hud .cc-board .bi-district button,#hud .bi-search .cc-square{background:transparent;border-color:transparent}
+#hud .cc-board .bi-district button:hover,#hud .bi-search .cc-square:hover{background:#233244}
+.bi-stage{
+  position:relative;grid-area:stage;min-height:0;min-width:0;overflow:hidden;
+  background-color:#08121d;background-image:linear-gradient(#7591a009 1px,transparent 1px),linear-gradient(90deg,#7591a009 1px,transparent 1px),radial-gradient(ellipse at 51% 52%,#182a39,#050d17);
+  background-size:32px 32px,32px 32px,100% 100%
+}
+.bi-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+.bi-base{pointer-events:none;filter:drop-shadow(3px 11px 16px #0008);transition:opacity .19s ease-out}
+.bi-overlay{cursor:crosshair}
+.is-city .bi-base{opacity:0}
+.is-city .bi-stage{background:none}
+.bi-controls{grid-area:controls;justify-content:space-between;border-top:1px solid var(--line);background:var(--glass);padding:0 24px;gap:12px}
+.bi-legend{color:#b6c3ce;font-size:14px}
+.bi-legend em{color:var(--gold);margin:0 5px}
+.bi-controls output{min-width:68px;text-align:center;font:500 13px var(--mono)}
+.bi-controls [data-inspect=fit]{margin-left:9px}
+.cc-board aside{
+  background:linear-gradient(166deg,#122432,#09131f 68%);grid-area:detail;border-left:1px solid var(--line);
+  display:flex;flex-direction:column;padding:clamp(18px,2.1vw,32px);gap:clamp(12px,2.1vh,25px);
+  overflow:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#253848 transparent
+}
+.cc-board aside>*{flex:none}
+.bi-heading small{display:block;color:var(--board);margin-bottom:5px}
+.bi-heading strong{display:block;font-size:clamp(17px,1.45vw,22px);line-height:1.12;letter-spacing:-.025em}
+.bi-search{color:#bdcbd4}
+.bi-count{float:right}
+.bi-search>div{margin-top:8px;justify-content:space-between;border:1px solid var(--line);border-radius:10px;background:#07121dbb}
+#hud .bi-search select{flex:auto;font-size:13px;background:#0a1825;color:#f3f5f4;padding:0 4px}
+.cc-board .bi-specimen{
+  display:flex;align-items:center;justify-content:center;position:relative;flex:1 1 auto;min-height:80px;max-height:32vh;border-radius:12px;
+  background-color:#07121e;background-image:linear-gradient(#7394ad0d 1px,transparent 1px),linear-gradient(90deg,#7394ad0d 1px,transparent 1px),radial-gradient(ellipse at center,#2d4757bb,transparent);
+  background-size:19px 19px,19px 19px,100% 100%;border:1px solid var(--line)
+}
+.bi-specimen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 6px 5px #0008)}
+.bi-detail small{display:flex;align-items:center;gap:8px;color:var(--board)}
+.bi-detail small i{display:block;height:6px;width:6px;border-radius:50%;background:var(--board);box-shadow:0 0 9px var(--board)}
+.bi-detail h2{font:800 clamp(32px,2.59vw,52px)/.99 var(--display);letter-spacing:-.005em;text-transform:uppercase;margin:10px 0 7px}
+.bi-detail h3{font-size:17px;line-height:1.17;color:#afc3cf;letter-spacing:-.02em;margin:0}
+.bi-detail p{color:#d2dde3;font-size:15px;line-height:1.5;margin:16px 0 0}
+#hud .cc-board .bi-fly{margin-top:auto;gap:12px;height:48px;width:100%;font-size:15px;padding:0 18px}
+.bi-fly svg:last-child{margin-left:auto}
+.bi-note{color:#92a7b9;font-size:12px;text-align:center}
+@media(max-width:920px){
+  .cc-board header{gap:12px;padding:0 16px}
+  .bi-brand{font-size:22px;gap:10px}
+  #hud .cc-board .bi-layer button{padding:0 10px;font-size:13px}
+  #hud .bi-district select{min-width:0;font-size:14px}
+  #hud[data-mode=board] .cc-board{--side:272px}
+  .bi-controls{padding:0 12px}
+  .bi-legend{font-size:12px}
+  #hud .bi-search select{font-size:12px}
+  .bi-detail p{font-size:14px}
+}
+@media(min-width:681px) and (max-height:720px){
+  #hud[data-mode=board] .cc-board{grid-template-rows:56px minmax(0,1fr) 50px}
+  .cc-board aside{padding:16px;gap:12px}
+  .bi-detail h2{font-size:28px}
+  .bi-heading small{display:none}
+  .bi-detail p{font-size:13px;margin-top:8px;line-height:1.36}
+  .bi-note{font-size:11px}
+  .bi-heading strong{font-size:17px}
+}
+@media(max-width:680px) and (orientation:portrait){
+  #hud[data-mode=board] .cc-board{
+    grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) 42px auto;
+    grid-template-areas:"header" "stage" "controls" "detail"
+  }
+  .cc-board header{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:8px;padding:10px 13px}
+  .cc-board .bi-brand{display:none}
+  .bi-district{margin:0}
+  #hud .cc-board .bi-district select{width:100%;height:34px;font-size:14px}
+  .bi-layer{grid-row:2;grid-column:1/-1;justify-content:center}
+  #hud .cc-board .bi-layer button{flex:1;height:28px}
+  .cc-board aside{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;padding:14px 16px 15px;grid-template-rows:auto auto auto auto;gap:11px 14px;border-left:0;border-top:1px solid var(--line);max-height:51svh}
+  .cc-board aside .bi-heading,.bi-search,.bi-fly,.bi-note{grid-column:1/-1}
+  .cc-board aside .bi-heading{display:flex;align-items:center;gap:10px}
+  .bi-heading small{margin:0}
+  .bi-heading strong{font-size:14px}
+  .bi-search small,.bi-note{display:none}
+  .bi-search>div{margin:0}
+  .cc-board aside .bi-specimen{height:66px;min-height:0;margin-top:2px}
+  .bi-detail h2{font-size:25px;margin:3px 0}
+  .bi-detail h3{font-size:14px}
+  .bi-detail p{font-size:13px;line-height:1.4;margin:12px 0 0 -92px}
+  #hud .cc-board .bi-fly{height:41px;font-size:14px}
+  .bi-legend{font-size:0}
+  .bi-legend:after{content:'Tap to select';font-size:12px}
+  #hud .bi-controls .cc-square{width:32px;height:32px}
+  .bi-controls output{min-width:52px}
+}
+@media (max-height:695px) and (orientation:portrait){
+  .bi-detail p{font-size:12px;margin-top:9px}
+  .cc-board aside{gap:8px 10px;padding:10px 12px;grid-template-columns:82px minmax(0,1fr)}
+  .bi-detail h2{font-size:23px}
+  #hud .cc-board .bi-fly{height:38px}
+  .cc-board header{padding:6px 12px;gap:4px}
+}
+@media(max-height:540px) and (orientation:landscape),(max-width:680px) and (orientation:landscape){
+  #hud[data-mode=board] .cc-board{grid-template-rows:49px minmax(0,1fr) 38px;--side:clamp(210px,34vw,255px)}
+  .cc-board .bi-brand,.cc-board aside .bi-specimen,.cc-board .bi_note,.bi-heading small,.bi-search small,.bi-legend,.bi-note{display:none}
+  .bi-detail h2{font-size:22px;margin:3px 0}
+  .bi-detail h3,.bi-heading strong{font-size:13px}
+  .bi-detail p{font-size:12px;line-height:1.28;margin-top:7px}
+  .cc-board aside{padding:9px;gap:8px}
+  #hud .cc-board .bi-fly{height:34px;font-size:13px;gap:6px;padding:0 10px}
+  .bi-search>div{margin:0}
+  #hud .cc-board .cc-square{width:30px;height:30px}
+  #hud .cc-board .bi-search select{font-size:11px;height:29px}
+  #hud .cc-board .bi-district select{max-width:166px}
+  .bi-controls{justify-content:center}
+  .cc-board header{gap:6px;padding:0 10px}
+}

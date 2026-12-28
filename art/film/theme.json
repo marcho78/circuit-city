@@ -1,0 +1,100 @@
+{
+  "name": "Omarchy Central Cobalt Night",
+  "slug": "omarchy-central-cobalt-night",
+  "mode": "dark",
+  "source": "local-deterministic",
+  "rationale": null,
+  "location": "Omarchy Central",
+  "intent": "Make a night theme from this view. Keep the departures easy to read.",
+  "createdAt": "2026-12-28T05:59:58.490Z",
+  "accent": "#9da1e2",
+  "background": "#0f0b11",
+  "foreground": "#bdb3b8",
+  "secondary": "#bc8942",
+  "rawPreview": {
+    "accent": "#252a7e",
+    "background": "#0f0b11",
+    "foreground": "#aa9ca3",
+    "secondary": "#ab7c3c"
+  },
+  "colors": {
+    "mode": "dark",
+    "accent": "#9da1e2",
+    "selection": "#3f3a53",
+    "muted": "#655e64",
+    "background": "#0f0b11",
+    "dark_background": "#070508",
+    "darker_background": "#030204",
+    "lighter_background": "#211926",
+    "foreground": "#bdb3b8",
+    "dark_foreground": "#80777d",
+    "light_foreground": "#ccc4c8",
+    "bright_foreground": "#ddd7da",
+    "red": "#e3596c",
+    "yellow": "#eac671",
+    "orange": "#e79a5f",
+    "green": "#6cda95",
+    "cyan": "#6ce5d9",
+    "blue": "#639fe3",
+    "magenta": "#bc76db",
+    "brown": "#a77a52",
+    "bright_red": "#f08993",
+    "bright_yellow": "#f3dd9b",
+    "bright_green": "#8decb6",
+    "bright_cyan": "#89f0e3",
+    "bright_blue": "#89b6f0",
+    "bright_magenta": "#d997ed"
+  },
+  "sampledSwatches": [
+    "#1f1d20",
+    "#393d78",
+    "#9d8564",
+    "#a89ea3",
+    "#e2bf7d",
+    "#624838"
+  ],
+  "audit": {
+    "checks": [
+      {
+        "id": "departures",
+        "label": "Line 01 to Windows",
+        "slot": "accent",
+        "surface": "#211926",
+        "rawHex": "#252a7e",
+        "fixedHex": "#9da1e2",
+        "rawRatio": 1.3892267328368466,
+        "fixedRatio": 7.006345309366511,
+        "target": 5.8,
+        "adjusted": true
+      },
+      {
+        "id": "foreground",
+        "label": "Terminal & body text",
+        "slot": "foreground",
+        "surface": "#0f0b11",
+        "rawHex": "#aa9ca3",
+        "fixedHex": "#bdb3b8",
+        "rawRatio": 7.426975190266744,
+        "fixedRatio": 9.573710261685337,
+        "target": 9.5,
+        "adjusted": true
+      },
+      {
+        "id": "secondary",
+        "label": "Live status & badges",
+        "slot": "secondary",
+        "surface": "#211926",
+        "rawHex": "#ab7c3c",
+        "fixedHex": "#bc8942",
+        "rawRatio": 4.611400924638008,
+        "fixedRatio": 5.516901913408358,
+        "target": 5.5,
+        "adjusted": true
+      }
+    ],
+    "hadAdjustments": true,
+    "summary": "Adjusted accent (1.4:1 -> 7.0:1), foreground (7.4:1 -> 9.6:1), secondary (4.6:1 -> 5.5:1) for crisp departures.",
+    "bodyContrast": 9.573710261685337,
+    "departureContrast": 7.006345309366511
+  }
+}

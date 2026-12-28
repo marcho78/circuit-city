@@ -1,0 +1,25 @@
+{
+  "release": "v1.0.0",
+  "files": [
+    {
+      "path": "film/circuit-city.mp4",
+      "bytes": 142827885,
+      "sha256": "a034485e13c391cdccb9acd2ebb6fe55fd9268724504ed554b0f53352d46220c"
+    },
+    {
+      "path": "film/circuit-city.webm",
+      "bytes": 84707036,
+      "sha256": "7ad0bf8ddf671d2cac03ad7e7e3ccec6c4c218c6582d82077f2c979bab0c1728"
+    },
+    {
+      "path": "films/circuit-city-trailer-social.mp4",
+      "bytes": 41166140,
+      "sha256": "59fcc619aa2eadffc196824c5948f8925f33e8a539dddebda289c609eaf31fbd"
+    },
+    {
+      "path": "films/circuit-city-tour-social.mp4",
+      "bytes": 156634523,
+      "sha256": "9beccd05119ca8fc19230c5ef0e8de2a8b414fda5b47cc92d27a584bd9cf7e6a"
+    }
+  ]
+}

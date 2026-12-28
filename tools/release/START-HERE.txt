@@ -1,0 +1,52 @@
+CIRCUIT CITY    /    Follow the Light
+
+Extract the whole folder. From this directory run
+
+    node play.mjs
+
+Open the address printed by the player. Leave it running while you explore.
+Press Ctrl+C in the terminal to stop. The player uses Node.js 22 or newer.
+It runs on this machine only. No package installation or Internet access
+is required. A static HTTP server with site/ as its root also works.
+
+Use a recent browser with hardware acceleration enabled. If the 3D scene
+does not open, try adding ?webgl to the address. On slower devices, choose
+Balanced or Performance in Controls & settings. Reload once after changing
+quality to resize the textures as well. A reload starts a new trip.
+
+Enter city takes you down to the platform. Watch film plays the 90-second
+short with its own soundtrack and optional English captions. To watch
+outside the browser, open site/film/circuit-city.mp4.
+
+The title screen also links to a 45-second trailer and a three-minute
+guided tour. Both are captioned in English and playable without 3D.
+
+You start behind the courier. Press B or tap First person to switch
+views. Drag to orbit and scroll to change camera distance. Press Escape
+for music and city volume, track selection and motion settings. Use the
+speaker to mute. The game remembers your sound and walking camera choices.
+
+THREE STOPS TO TRY
+
+1. Press K to call the two-seat Cybercab from Central Arcade. Select Vision
+   Plaza, wait for the door, then press E to board. B changes the camera.
+2. Open the map with M. Choose Starlink Port and use the City guide (G)
+   to follow a transmission from the Orbital Exchange.
+3. Return to Omarchy City. Find a view, press T, and review its colors
+   against the live timetable. Apply the result to the city or save the ZIP.
+
+CONTROLS
+
+Drag to look. Use W A S D to move, X to walk slowly, Shift to sprint, F to fly or land,
+Space to fly up and Q to descend. Use E to interact or ride, R to return
+to a station, I to identify a component from above, V to save a picture,
+H to hide controls and Escape to go back. Touch controls appear on phones.
+
+Theme generation runs in your browser without an LLM key. Press T, choose
+Night or Daylight, capture a view and review the result before applying it.
+The ZIP contains the wallpaper and theme. Installing it on an Omarchy desktop
+is optional. Graphics and Studio preferences stay in this browser profile.
+
+This is an independent, fictional interpretation of computer hardware
+and transport. Product names identify the concepts that inspired it.
+See site/notices/ for credits and software and font license texts.

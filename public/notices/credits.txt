@@ -1,0 +1,34 @@
+Circuit City — Follow the Light
+
+An independent interactive art project. Company and product names identify
+the hardware, operating systems and vehicles that inspired the city. The
+streets, board layouts, control systems and travel times are fictional.
+The project has no affiliation with the companies depicted.
+
+The buildings, vehicles, inhabitants and effects use geometry authored
+for this project in Blender and Three.js. The robotaxi is an artistic
+interpretation based on supplied exterior and interior photographs.
+All three-dimensional film shots and the playable city share a scene.
+The ending uses an isolated Omarchy session with the exported theme.
+
+Lighting uses Qwantani Dusk 2 (Pure Sky) by Greg Zaal, from Poly Haven.
+https://polyhaven.com/a/qwantani_dusk_2_puresky
+CC0    https://polyhaven.com/license
+
+Original music, voice, ambience and effects were generated using Sound,
+then edited, mixed and synchronized for Circuit City. The guided tour and
+trailer also use recordings from the game. The walkable city features
+Night Relay, Gold Line and Afterglow from the film score.
+
+Built by x.com/devsec_ai
+https://github.com/marcho78/circuit-city
+Original software and documentation are available under the MIT license.
+
+Omarchy wordmark and emblem from Omarchy 4.6.1 by David Heinemeier Hansson.
+https://github.com/omacom/omarchy/blob/master/logo.svg
+https://github.com/omacom/omarchy/tree/master/default/fonts/omarchy
+The bundled WOFF2 contains only the Omarchy emblem and its ligature.
+See omarchy.txt for the license.
+
+The other license texts cover Three.js, meshoptimizer, fflate,
+Barlow Condensed, IBM Plex Mono and Space Grotesk.

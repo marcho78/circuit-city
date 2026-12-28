@@ -1,0 +1,41 @@
+{
+  "size": [
+    3840,
+    2160
+  ],
+  "terminal": {
+    "x": 192,
+    "y": 764,
+    "width": 1094,
+    "height": 632
+  },
+  "theme": "omarchy-central-cobalt-night",
+  "accent": "#9da1e2",
+  "grid": [
+    33,
+    8
+  ],
+  "verified_frames": 1,
+  "browser": {
+    "rect": {
+      "x": 1340,
+      "y": 398,
+      "width": 2312,
+      "height": 1363
+    },
+    "app_id": "chrome-circuit-city.localhost__-Default",
+    "title": "Circuit City \u2014 Follow the Light",
+    "url": "http://circuit-city.localhost:5180/"
+  },
+  "slot": {
+    "x": 1344,
+    "y": 461,
+    "width": 2304,
+    "height": 1296
+  },
+  "color": "#071322",
+  "wallpaper": "1-omarchy-central-cobalt-night.jpg",
+  "files": {
+    "frame": "work/desktop/glyph/browser.png"
+  }
+}
