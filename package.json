@@ -4,10 +4,12 @@
   "license": "MIT",
   "homepage": "https://cc.devsecai.sh/",
   "repository": "github:marcho78/circuit-city",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "private": true,
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "scripts": {
     "predev": "npm run media",
     "dev": "vite",

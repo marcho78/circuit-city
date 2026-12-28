@@ -40,6 +40,7 @@ With a production build running on port 4180, check the real keys, links, chapte
 ```sh
 PORT=4180 GPU=gl node tools/keyboard-check.mjs
 node tools/release/check-films.mjs
+node tools/release/startup.mjs
 ```
 
 After `npm run pack:browser`, run `GPU=gl node tools/release/static-check.mjs` to test the static ZIP under a subdirectory. These browser checks save local diagnostics under `work/`.

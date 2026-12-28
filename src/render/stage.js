@@ -123,14 +123,34 @@ export function updateShadows(world) {
   }
   key.position.copy(focus).add(V(-460,290,280))
 }
-export async function createStage(target,options={}) {
-  const {quality='high',hires=false,webgl=false}=options
-  const renderer=new T.WebGPURenderer({canvas:target,antialias:quality!=='low',alpha:false,powerPreference:'high-performance',forceWebGL:webgl,preserveDrawingBuffer:false})
-  if(options.deviceLost){
-    const lost=renderer.onDeviceLost.bind(renderer)
-    renderer.onDeviceLost=info=>{lost(info);options.deviceLost(info)}
+async function startRenderer(target,options) {
+  const make=forceWebGL=>{
+    const renderer=new T.WebGPURenderer({canvas:target,antialias:options.quality!=='low',
+      alpha:false,powerPreference:'high-performance',forceWebGL,preserveDrawingBuffer:false})
+    if(options.deviceLost){
+      const lost=renderer.onDeviceLost.bind(renderer)
+      renderer.onDeviceLost=info=>{lost(info);options.deviceLost(info)}
+    }
+    return renderer
   }
-  await renderer.init()
+  let renderer=make(!!options.webgl)
+  try {
+    await renderer.init()
+  }catch(error){
+    // A new tab can request WebGL while the browser's GPU process is
+    // restarting. Only retry a missing context, before building the scene.
+    const backend=renderer.backend
+    if(options.qa||!backend.isWebGLBackend||backend.gl!==null)throw error
+    await backend.dispose()
+    await new Promise(resolve=>setTimeout(resolve,450))
+    renderer=make(true)
+    await renderer.init()
+  }
+  return renderer
+}
+export async function createStage(target,options={}) {
+  const {quality='high',hires=false}=options
+  const renderer=await startRenderer(target,options)
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.94
   renderer.shadowMap.enabled=quality!=='low'
   renderer.shadowMap.type=T.PCFShadowMap
